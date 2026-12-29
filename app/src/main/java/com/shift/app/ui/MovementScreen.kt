@@ -130,7 +130,7 @@ fun MovementScreen(vm: ShiftViewModel, onPickOnMap: () -> Unit, onPreviewOnMap: 
                     Spacer(Modifier.weight(1f))
                     Text(
                         "${(mock.progress * 100).toInt()}%",
-                        style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
+                        style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -317,7 +317,7 @@ fun MovementScreen(vm: ShiftViewModel, onPickOnMap: () -> Unit, onPreviewOnMap: 
                 Spacer(Modifier.weight(1f))
                 Text(
                     String.format(Locale.US, "%.1f km/h", speed),
-                    style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
+                    style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.primary
                 )
             }
@@ -480,7 +480,7 @@ private fun Stat(label: String, value: String) {
         Spacer(Modifier.height(3.dp))
         Text(
             value,
-            style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 12.5.sp, fontWeight = FontWeight.Medium),
+            style = TextStyle(fontSize = 12.5.sp, fontWeight = FontWeight.Medium),
             color = MaterialTheme.colorScheme.onSurface
         )
     }
@@ -511,7 +511,7 @@ private fun EndpointBlock(
         if (point != null && name != null) {
             Text(
                 Geo.formatPoint(point),
-                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.sp),
+                style = TextStyle(fontSize = 11.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1
             )

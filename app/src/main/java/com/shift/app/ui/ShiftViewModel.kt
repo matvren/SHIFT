@@ -132,6 +132,8 @@ class ShiftViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun applyReal(p: GeoPoint) {
+        // While SHIFT mocks the network provider, do not overwrite the real marker with mock data.
+        if (MockController.serviceRunning) return
         realLocation.value = p
         if (!autoFromSet) {
             autoFromSet = true
@@ -511,6 +513,19 @@ class ShiftViewModel(app: Application) : AndroidViewModel(app) {
             val name = moveToName.value ?: Geo.formatPoint(to)
             val fixed = fixedDurationMin.value?.takeIf { it > 0f }?.times(60.0)
             val speedMs = (moveSpeedKmh.value / 3.6).toFloat()
+            // A static mock may still be running. Stop it first so the service can start the route.
+            if (MockController.serviceRunning) {
+                MockController.stop(ctx)
+                var waited = 0
+                while (MockController.serviceRunning && waited < 4000) {
+                    delay(50)
+                    waited += 50
+                }
+                if (MockController.serviceRunning) {
+                    message(tr("Could not stop the current mock location. Try again.", "No se pudo detener la ubicación simulada. Inténtalo de nuevo."))
+                    return@launch
+                }
+            }
             addRecent(moveToName.value, to)
             applySettings()
             address.value = null

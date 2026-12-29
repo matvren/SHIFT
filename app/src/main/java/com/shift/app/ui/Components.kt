@@ -51,7 +51,7 @@ import com.shift.app.ui.theme.ShiftError
 @Composable
 fun LabelText(text: String, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
     Text(
-        text = text.uppercase(),
+        text = text,
         modifier = modifier,
         style = MaterialTheme.typography.labelSmall,
         color = color
@@ -66,7 +66,7 @@ fun ShiftCard(
     contentPadding: Dp = 18.dp,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(16.dp)
     val base = modifier
         .clip(shape)
         .background(containerColor)
@@ -92,8 +92,8 @@ fun PrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled && !loading,
-        modifier = modifier.height(52.dp),
-        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.height(50.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = bg,
             contentColor = fg,
@@ -121,8 +121,8 @@ fun SecondaryButton(
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.height(52.dp),
-        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.height(50.dp),
+        shape = RoundedCornerShape(12.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = MaterialTheme.colorScheme.onSurface,
@@ -243,8 +243,8 @@ fun ShiftField(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Row(
@@ -399,19 +399,11 @@ fun Wordmark(modifier: Modifier = Modifier) {
         Text(
             "SHIFT",
             style = TextStyle(
-                fontSize = 22.sp,
+                fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 4.5.sp
+                letterSpacing = 2.sp
             ),
             color = MaterialTheme.colorScheme.onBackground
-        )
-        Spacer(Modifier.width(3.dp))
-        Box(
-            Modifier
-                .padding(top = 9.dp)
-                .size(6.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
         )
     }
 }

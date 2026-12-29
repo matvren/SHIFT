@@ -190,7 +190,7 @@ fun FavouritesScreen(vm: ShiftViewModel, onBack: () -> Unit, onOpenMap: () -> Un
                             )
                             Text(
                                 Geo.formatPoint(fav.point),
-                                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.5.sp),
+                                style = TextStyle(fontSize = 11.5.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -344,7 +344,7 @@ private fun RecentRow(recent: RecentPlace, onClick: () -> Unit, onDelete: () -> 
             )
             Text(
                 Geo.formatPoint(recent.point),
-                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.5.sp),
+                style = TextStyle(fontSize = 11.5.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
@@ -462,7 +462,7 @@ private fun DiagRow(label: String, value: String, valueColor: Color = MaterialTh
         Spacer(Modifier.width(12.dp))
         Text(
             value,
-            style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 12.5.sp, fontWeight = FontWeight.Medium),
+            style = TextStyle(fontSize = 12.5.sp, fontWeight = FontWeight.Medium),
             color = valueColor,
             textAlign = TextAlign.End,
             modifier = Modifier.weight(1.2f)
@@ -637,7 +637,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 Text(s.aboutTagline, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                 Text(
                     "Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                    style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.5.sp),
+                    style = TextStyle(fontSize = 11.5.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -810,7 +810,7 @@ fun OnboardingScreen(vm: ShiftViewModel, firstLaunch: Boolean, onDone: () -> Uni
                     if (checkedAt != null) {
                         Text(
                             "Checked at $checkedAt",
-                            style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.5.sp),
+                            style = TextStyle(fontSize = 10.5.sp),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }

@@ -52,7 +52,7 @@ class MockLocationService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private lateinit var lm: LocationManager
     private var job: Job? = null
-    private var providerAdded = false
+    private val providers = mutableListOf<String>()
     private var target: GeoPoint? = null
     private var targetName: String? = null
     private var route: RoutePlan? = null
@@ -130,22 +130,17 @@ class MockLocationService : Service() {
             return
         }
 
-        // Register the GPS test provider (this replaces the real GPS provider while active).
+        // Register test providers for GPS and network. Many apps read the network or
+        // fused provider, so both must report the same mocked position.
         try {
-            lm.addTestProvider(
-                LocationManager.GPS_PROVIDER,
-                false, false, false, false,
-                true, true, false,
-                Criteria.POWER_LOW, Criteria.ACCURACY_FINE
-            )
-            providerAdded = true
+            addProvider(LocationManager.GPS_PROVIDER, Criteria.ACCURACY_FINE)
+            addProvider(LocationManager.NETWORK_PROVIDER, Criteria.ACCURACY_COARSE)
         } catch (e: SecurityException) {
+            cleanupProvider()
             fail("Android denied the mock location. Select SHIFT again in Developer options.")
             return
-        } catch (e: IllegalArgumentException) {
-            // A test provider may already exist from an earlier run; try to reuse it.
-            providerAdded = true
         } catch (e: Exception) {
+            cleanupProvider()
             fail("Could not register the mock location provider: ${e.message}")
             return
         }
@@ -160,10 +155,9 @@ class MockLocationService : Service() {
 
         val startPoint = r?.points?.firstOrNull() ?: t
         try {
-            lm.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true)
+            for (name in providers) lm.setTestProviderEnabled(name, true)
             val baseBearing = if (r != null && r.points.size >= 2) Geo.bearing(r.points[0], r.points[1]) else 0f
-            val loc0 = buildLocation(startPoint, if (r != null) effSpeed else 0f, baseBearing)
-            lm.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc0)
+            val loc0 = pushLocation(startPoint, if (r != null) effSpeed else 0f, baseBearing)
             updates = 1
             lastTickRealtime = SystemClock.elapsedRealtime()
             ctrl.serviceRunning = true
@@ -197,8 +191,7 @@ class MockLocationService : Service() {
                 val t = target ?: break
                 try {
                     if (r == null) {
-                        val loc = buildLocation(t, 0f, 0f)
-                        lm.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc)
+                        val loc = pushLocation(t, 0f, 0f)
                         updates++
                         MockController.onTick(snapshot(loc, t), 0f, 0f, 0L, 0L, updates)
                     } else {
@@ -207,16 +200,14 @@ class MockLocationService : Service() {
                         if (total > 0.0 && dist >= total) {
                             val end = r.points.last()
                             val endBearing = Geo.bearing(r.points[r.points.size - 2], end)
-                            val loc = buildLocation(end, 0f, endBearing)
-                            lm.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc)
+                            val loc = pushLocation(end, 0f, endBearing)
                             updates++
                             MockController.onTick(snapshot(loc, end), 1f, 0f, activeElapsedMs, 0L, updates)
                             complete()
                             break
                         }
                         val (pt, brg) = Geo.interpolate(r.points, cum, dist)
-                        val loc = buildLocation(pt, effSpeed, brg)
-                        lm.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc)
+                        val loc = pushLocation(pt, effSpeed, brg)
                         updates++
                         val remainingMs = if (effSpeed > 0f) (((total - dist) / effSpeed) * 1000.0).toLong() else 0L
                         val progress = if (total > 0.0) (dist / total).toFloat().coerceIn(0f, 1f) else 0f
@@ -279,6 +270,35 @@ class MockLocationService : Service() {
         return if (route != null) "$base · ${(progress * 100).toInt()}%" else base
     }
 
+    private fun addProvider(name: String, acc: Int) {
+        try {
+            lm.addTestProvider(
+                name,
+                false, false, false, false,
+                true, true, true,
+                Criteria.POWER_LOW, acc
+            )
+        } catch (_: IllegalArgumentException) {
+            // A test provider may already exist from an earlier run; try to reuse it.
+        } catch (e: SecurityException) {
+            throw e
+        } catch (e: Exception) {
+            throw e
+        }
+        if (!providers.contains(name)) providers.add(name)
+    }
+
+    /** Sends the same point to every mocked provider and returns the GPS copy. */
+    private fun pushLocation(point: GeoPoint, speed: Float, bearing: Float): Location {
+        var primary: Location? = null
+        for (name in providers) {
+            val loc = buildLocation(name, point, speed, bearing)
+            lm.setTestProviderLocation(name, loc)
+            if (name == LocationManager.GPS_PROVIDER || primary == null) primary = loc
+        }
+        return primary ?: buildLocation(LocationManager.GPS_PROVIDER, point, speed, bearing)
+    }
+
     private fun snapshot(loc: Location, point: GeoPoint): LocationSnapshot = LocationSnapshot(
         point = point,
         accuracy = loc.accuracy,
@@ -287,11 +307,11 @@ class MockLocationService : Service() {
         timestampMs = loc.time
     )
 
-    private fun buildLocation(point: GeoPoint, speed: Float, bearing: Float): Location {
-        val loc = Location(LocationManager.GPS_PROVIDER)
+    private fun buildLocation(provider: String, point: GeoPoint, speed: Float, bearing: Float): Location {
+        val loc = Location(provider)
         loc.latitude = point.lat
         loc.longitude = point.lon
-        loc.accuracy = accuracy
+        loc.accuracy = if (provider == LocationManager.NETWORK_PROVIDER) maxOf(accuracy, 15f) else accuracy
         loc.altitude = 0.0
         loc.speed = speed.coerceAtLeast(0f)
         loc.bearing = ((bearing % 360f) + 360f) % 360f
@@ -316,7 +336,7 @@ class MockLocationService : Service() {
             )
             val notif = NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setColor(0xFFA3F36B.toInt())
+                .setColor(0xFF3B7DF0.toInt())
                 .setContentTitle("Movement complete")
                 .setContentText("SHIFT arrived at $name and stopped the mock location.")
                 .setContentIntent(pi)
@@ -358,16 +378,17 @@ class MockLocationService : Service() {
     }
 
     private fun cleanupProvider() {
-        if (!providerAdded) return
-        providerAdded = false
-        try {
-            lm.setTestProviderEnabled(LocationManager.GPS_PROVIDER, false)
-        } catch (_: Exception) {
+        for (name in providers) {
+            try {
+                lm.setTestProviderEnabled(name, false)
+            } catch (_: Exception) {
+            }
+            try {
+                lm.removeTestProvider(name)
+            } catch (_: Exception) {
+            }
         }
-        try {
-            lm.removeTestProvider(LocationManager.GPS_PROVIDER)
-        } catch (_: Exception) {
-        }
+        providers.clear()
     }
 
     private fun createChannel() {
@@ -400,7 +421,7 @@ class MockLocationService : Service() {
         )
         val b = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(0xFFA3F36B.toInt())
+            .setColor(0xFF3B7DF0.toInt())
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))

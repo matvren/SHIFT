@@ -142,7 +142,7 @@ fun HomeScreen(
                             )
                             Text(
                                 Geo.formatPoint(fav.point),
-                                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.5.sp),
+                                style = TextStyle(fontSize = 11.5.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -211,7 +211,7 @@ fun HomeScreen(
                             )
                             Text(
                                 Geo.formatPoint(recent.point),
-                                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.5.sp),
+                                style = TextStyle(fontSize = 11.5.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -323,7 +323,7 @@ private fun HeroCard(vm: ShiftViewModel, onOpenMap: () -> Unit, onOpenSetup: () 
             Spacer(Modifier.height(8.dp))
             Text(
                 "${(mock.progress * 100).toInt()}%  ·  ${String.format(Locale.US, "%.1f", mock.currentSpeedMs * 3.6)} km/h  ·  ${Geo.formatTimer(mock.remainingMs)} ${s.remaining}",
-                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.5.sp),
+                style = TextStyle(fontSize = 11.5.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
@@ -457,7 +457,7 @@ fun CoordChip(label: String, value: String, modifier: Modifier = Modifier) {
         Text(
             value,
             style = TextStyle(
-                fontFamily = FontFamily.Monospace,
+                
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium
             ),
@@ -505,7 +505,7 @@ private fun QuickMiniCard(place: QuickPlace, onClick: () -> Unit) {
                     Text(
                         tz,
                         style = TextStyle(
-                            fontFamily = FontFamily.Monospace,
+                            
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold
                         ),
@@ -515,7 +515,7 @@ private fun QuickMiniCard(place: QuickPlace, onClick: () -> Unit) {
                 }
                 Text(
                     "${place.code} · ${Geo.formatLat(place.lat).take(6)}",
-                    style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.5.sp),
+                    style = TextStyle(fontSize = 10.5.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1
                 )

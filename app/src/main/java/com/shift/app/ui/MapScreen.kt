@@ -433,7 +433,7 @@ private fun TargetCard(
                 Spacer(Modifier.height(7.dp))
                 Text(
                     "${(mock.progress * 100).toInt()}%  ·  ${String.format(Locale.US, "%.1f", mock.currentSpeedMs * 3.6)} km/h  ·  ${Geo.formatTimer(mock.remainingMs)} ${s.remaining}",
-                    style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.5.sp),
+                    style = TextStyle(fontSize = 11.5.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }

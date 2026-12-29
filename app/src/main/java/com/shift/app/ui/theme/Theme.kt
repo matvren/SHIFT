@@ -15,23 +15,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-val ShiftLime = Color(0xFFA3F36B)
-val ShiftBg = Color(0xFF101418)
-val ShiftSurface = Color(0xFF171D22)
-val ShiftElevated = Color(0xFF20282E)
-val ShiftText = Color(0xFFF5F7F5)
-val ShiftMuted = Color(0xFF929CA3)
-val ShiftStroke = Color(0xFF2A343B)
-val ShiftError = Color(0xFFFF6B6B)
-val ShiftAmber = Color(0xFFFFB454)
+val ShiftBlue = Color(0xFF4C8DFF)
+val ShiftBg = Color(0xFF101216)
+val ShiftSurface = Color(0xFF181B21)
+val ShiftElevated = Color(0xFF22262E)
+val ShiftText = Color(0xFFF1F3F6)
+val ShiftMuted = Color(0xFF9AA3AF)
+val ShiftStroke = Color(0xFF2C323B)
+val ShiftError = Color(0xFFE5484D)
+val ShiftAmber = Color(0xFFE8A33D)
 
 private val DarkColors = darkColorScheme(
-    primary = ShiftLime,
-    onPrimary = Color(0xFF0D1A06),
-    primaryContainer = Color(0xFF27381C),
-    onPrimaryContainer = Color(0xFFD8FFC2),
-    secondary = ShiftLime,
-    onSecondary = Color(0xFF0D1A06),
+    primary = ShiftBlue,
+    onPrimary = Color(0xFF08182E),
+    primaryContainer = Color(0xFF1C3357),
+    onPrimaryContainer = Color(0xFFD5E3FF),
+    secondary = Color(0xFF5FD3C0),
+    onSecondary = Color(0xFF06201C),
     background = ShiftBg,
     onBackground = ShiftText,
     surface = ShiftSurface,
@@ -39,7 +39,7 @@ private val DarkColors = darkColorScheme(
     surfaceVariant = ShiftElevated,
     onSurfaceVariant = ShiftMuted,
     outline = ShiftStroke,
-    outlineVariant = Color(0xFF222B32),
+    outlineVariant = Color(0xFF242A33),
     error = ShiftError,
     onError = Color(0xFF2B0808),
     errorContainer = Color(0xFF3A1A1A),
@@ -48,34 +48,34 @@ private val DarkColors = darkColorScheme(
     surfaceContainerLow = ShiftSurface,
     surfaceContainer = ShiftSurface,
     surfaceContainerHigh = ShiftElevated,
-    surfaceContainerHighest = Color(0xFF28323A),
+    surfaceContainerHighest = Color(0xFF2A3039),
     scrim = Color(0xCC000000)
 )
 
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF3B8510),
+    primary = Color(0xFF2563EB),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD6F7C1),
-    onPrimaryContainer = Color(0xFF10240A),
-    secondary = Color(0xFF3B8510),
+    primaryContainer = Color(0xFFDCE8FF),
+    onPrimaryContainer = Color(0xFF0B2A5B),
+    secondary = Color(0xFF0F8A79),
     onSecondary = Color.White,
-    background = Color(0xFFF4F6F2),
-    onBackground = Color(0xFF101418),
+    background = Color(0xFFF6F7F9),
+    onBackground = Color(0xFF14171C),
     surface = Color(0xFFFFFFFF),
-    onSurface = Color(0xFF101418),
-    surfaceVariant = Color(0xFFE8EEE6),
-    onSurfaceVariant = Color(0xFF56626A),
-    outline = Color(0xFFCBD4CB),
-    outlineVariant = Color(0xFFE0E7DF),
-    error = Color(0xFFBA1A1A),
+    onSurface = Color(0xFF14171C),
+    surfaceVariant = Color(0xFFEEF1F5),
+    onSurfaceVariant = Color(0xFF5A6472),
+    outline = Color(0xFFD3D9E1),
+    outlineVariant = Color(0xFFE5E9EF),
+    error = Color(0xFFC62828),
     onError = Color.White,
     errorContainer = Color(0xFFFFDAD6),
     onErrorContainer = Color(0xFF410002),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF4F6F2),
+    surfaceContainerLow = Color(0xFFF6F7F9),
     surfaceContainer = Color(0xFFFFFFFF),
-    surfaceContainerHigh = Color(0xFFE8EEE6),
-    surfaceContainerHighest = Color(0xFFDCE4DB),
+    surfaceContainerHigh = Color(0xFFEEF1F5),
+    surfaceContainerHighest = Color(0xFFE4E8EE),
     scrim = Color(0x99000000)
 )
 
@@ -125,17 +125,17 @@ private val ShiftTypography = Typography(
         fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.3.sp
     ),
     labelSmall = TextStyle(
-        fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold,
-        fontSize = 10.5.sp, lineHeight = 14.sp, letterSpacing = 1.3.sp
+        fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Medium,
+        fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.2.sp
     )
 )
 
 private val ShiftShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(26.dp)
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(22.dp)
 )
 
 fun isDarkTheme(mode: String): Boolean = when (mode) {

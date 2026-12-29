@@ -58,7 +58,7 @@ Notes:
 
 No API keys are needed. All services are public and free.
 
-- Map tiles: Esri World Dark Gray and Light Gray (Canvas) tiles, with reference layers. Tiles (c) Esri and contributors.
+- Map tiles: OpenFreeMap vector tiles (Dark and Bright styles), based on OpenMapTiles and OpenStreetMap data. Includes roads, labels and points of interest such as shops and cafes. Map data (c) OpenStreetMap contributors.
 - Place search: Photon by Komoot (OpenStreetMap data).
 - Reverse geocoding: Nominatim (OpenStreetMap contributors, ODbL).
 - Routing: OSRM demo servers at routing.openstreetmap.de (foot, car) with router.project-osrm.org as fallback. Map data (c) OpenStreetMap contributors, ODbL.

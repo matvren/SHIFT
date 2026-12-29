@@ -60,20 +60,11 @@ class MapController {
     }
 }
 
-private fun rasterStyleJson(style: String): String {
-    val light = style == "LIGHT"
-    val bg = if (light) "#EEF1EC" else "#101418"
-    val kind = if (light) "World_Light_Gray" else "World_Dark_Gray"
-    val baseTiles = "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/${kind}_Base/MapServer/tile/{z}/{y}/{x}"
-    val refTiles = "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/${kind}_Reference/MapServer/tile/{z}/{y}/{x}"
-    val attr = "© Esri, HERE, Garmin, © OpenStreetMap contributors"
-    return "{\"version\":8,\"name\":\"SHIFT\",\"sources\":{" +
-        "\"base\":{\"type\":\"raster\",\"tiles\":[\"$baseTiles\"],\"tileSize\":256,\"minzoom\":0,\"maxzoom\":16,\"attribution\":\"$attr\"}," +
-        "\"ref\":{\"type\":\"raster\",\"tiles\":[\"$refTiles\"],\"tileSize\":256,\"minzoom\":0,\"maxzoom\":16}}," +
-        "\"layers\":[{\"id\":\"bg\",\"type\":\"background\",\"paint\":{\"background-color\":\"$bg\"}}," +
-        "{\"id\":\"base\",\"type\":\"raster\",\"source\":\"base\"}," +
-        "{\"id\":\"ref\",\"type\":\"raster\",\"source\":\"ref\"}]}"
-}
+/** Full vector street map with labels, roads and points of interest (shops, cafes, etc.).
+ *  OpenFreeMap is free and needs no API key. */
+private fun styleUrl(style: String): String =
+    if (style == "LIGHT") "https://tiles.openfreemap.org/styles/bright"
+    else "https://tiles.openfreemap.org/styles/dark"
 
 /**
  * Interactive MapLibre map with:
@@ -173,7 +164,7 @@ fun ShiftMapView(
             val map = controller.map ?: return@LaunchedEffect
             styleVersion = 0
             runCatching {
-                map.setStyle(Style.Builder().fromJson(rasterStyleJson(styleName))) { _ ->
+                map.setStyle(Style.Builder().fromUri(styleUrl(styleName))) { _ ->
                     styleVersion++
                     cameraTick++
                 }
@@ -192,10 +183,10 @@ fun ShiftMapView(
                 val lls = pts.map { LatLng(it.lat, it.lon) }
                 runCatching {
                     routeCasing = map.addPolyline(
-                        PolylineOptions().addAll(lls).color(0xCC0E1317.toInt()).width(9f)
+                        PolylineOptions().addAll(lls).color(0xE6FFFFFF.toInt()).width(9f)
                     )
                     routeLine = map.addPolyline(
-                        PolylineOptions().addAll(lls).color(0xFFA3F36B.toInt()).width(5f)
+                        PolylineOptions().addAll(lls).color(0xFF3B7DF0.toInt()).width(5f)
                     )
                 }
             }
@@ -215,7 +206,7 @@ fun ShiftMapView(
                             .offset { IntOffset(pos.x.roundToInt() - outer / 2, pos.y.roundToInt() - outer / 2) }
                             .size(22.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF2E6BFF).copy(alpha = 0.25f)),
+                            .background(Color(0xFF8A94A0).copy(alpha = 0.30f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Box(
@@ -223,7 +214,7 @@ fun ShiftMapView(
                                 .size(12.dp)
                                 .clip(CircleShape)
                                 .background(Color.White)
-                                .border(2.5.dp, Color(0xFF2E6BFF), CircleShape)
+                                .border(2.5.dp, Color(0xFF5A6472), CircleShape)
                         )
                     }
                 }
@@ -241,22 +232,22 @@ fun ShiftMapView(
                             .offset { IntOffset(pos.x.roundToInt() - outer / 2, pos.y.roundToInt() - outer / 2) }
                             .size(36.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFFA3F36B).copy(alpha = 0.20f)),
+                            .background(Color(0xFF3B7DF0).copy(alpha = 0.22f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Box(
                             Modifier
                                 .size(18.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFFA3F36B).copy(alpha = 0.55f)),
+                                .background(Color(0xFF3B7DF0).copy(alpha = 0.55f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Box(
                                 Modifier
                                     .size(10.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFFA3F36B))
-                                    .border(2.dp, Color(0xFF101418), CircleShape)
+                                    .background(Color(0xFF3B7DF0))
+                                    .border(2.dp, Color.White, CircleShape)
                             )
                         }
                     }

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="shift_bg">#101418</color>
-    <color name="shift_surface">#171D22</color>
-    <color name="shift_elevated">#20282E</color>
-    <color name="shift_lime">#A3F36B</color>
-    <color name="shift_text">#F5F7F5</color>
-    <color name="shift_muted">#929CA3</color>
+    <color name="shift_bg">#101216</color>
+    <color name="shift_surface">#181B21</color>
+    <color name="shift_elevated">#22262E</color>
+    <color name="shift_lime">#4C8DFF</color>
+    <color name="shift_text">#F1F3F6</color>
+    <color name="shift_muted">#9AA3AF</color>
 </resources>

@@ -136,7 +136,7 @@ fun QuickLocationsScreen(vm: ShiftViewModel) {
                             )
                             Text(
                                 Geo.formatPoint(target),
-                                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.5.sp),
+                                style = TextStyle(fontSize = 11.5.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -318,7 +318,7 @@ private fun PlaceRow(
             )
             Text(
                 Geo.formatPoint(GeoPoint(place.lat, place.lon)),
-                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.5.sp),
+                style = TextStyle(fontSize = 10.5.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
             )
         }

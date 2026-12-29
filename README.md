@@ -12,7 +12,7 @@ Built with Kotlin, Jetpack Compose, Material 3 and MapLibre. Android 8.0+.
 - Interactive map with a draggable target pin and search
 - Quick locations: 15 Popular, 5 Luxury, 5 Beaches, plus search results
 - Movement modes: Walking, Jogging, Running, Driving and Custom
-- Real routes from a public OSRM server for walking and driving
+- Real routes from public OSRM and Valhalla servers for walking and driving
 - Favourites, recents, custom places with your own coordinates
 - Foreground service with a status notification (Pause / Resume / Stop)
 - Settings: theme, language (English, Spanish), update interval, accuracy, units
@@ -62,7 +62,7 @@ No API keys are needed. All services are public and free.
 - Display font: Doto (SIL Open Font License, see tools/OFL-Doto.txt).
 - Place search: Photon by Komoot (OpenStreetMap data).
 - Reverse geocoding: Nominatim (OpenStreetMap contributors, ODbL).
-- Routing: OSRM demo servers at routing.openstreetmap.de (foot, car) with router.project-osrm.org as fallback. Map data (c) OpenStreetMap contributors, ODbL.
+- Routing: OSRM (routing.openstreetmap.de foot and car), Valhalla (valhalla1.openstreetmap.de pedestrian and auto) and router.project-osrm.org (worldwide car) as fallbacks. Map data (c) OpenStreetMap contributors, ODbL.
 
 Please respect the usage policies of these public services.
 

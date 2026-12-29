@@ -477,9 +477,11 @@ class ShiftViewModel(app: Application) : AndroidViewModel(app) {
         val plan = if (fetched != null && fetched.points.size >= 2) {
             fetched
         } else {
+            val detail = Api.lastRoutingError?.takeIf { it.isNotBlank() }
+            val suffixEn = if (detail != null) " ($detail)" else ""
             routeNotice.value = tr(
-                "No route was available from the routing service. SHIFT will move in a straight line between the points.",
-                "No hay ruta disponible del servicio. SHIFT se moverá en línea recta entre los puntos."
+                "No route was available from the routing service$suffixEn. SHIFT will move in a straight line between the points.",
+                "No hay ruta disponible del servicio$suffixEn. SHIFT se moverá en línea recta entre los puntos."
             )
             Geo.straightRoute(from, to)
         }

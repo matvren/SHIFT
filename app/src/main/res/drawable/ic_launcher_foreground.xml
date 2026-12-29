@@ -7,21 +7,21 @@
 
     <!-- Motion trail -->
     <path
-        android:fillColor="#4C8DFF"
+        android:fillColor="#F5E27A"
         android:fillAlpha="0.45"
         android:pathData="M26,38 H34 A3,3 0 0 1 34,44 H26 A3,3 0 0 1 26,38 Z" />
     <path
-        android:fillColor="#4C8DFF"
+        android:fillColor="#F5E27A"
         android:fillAlpha="0.75"
         android:pathData="M18,51 H33 A3,3 0 0 1 33,57 H18 A3,3 0 0 1 18,51 Z" />
     <path
-        android:fillColor="#4C8DFF"
+        android:fillColor="#F5E27A"
         android:fillAlpha="0.45"
         android:pathData="M28,64 H34 A3,3 0 0 1 34,70 H28 A3,3 0 0 1 28,64 Z" />
 
     <!-- Location pin with cut-out center -->
     <path
-        android:fillColor="#4C8DFF"
+        android:fillColor="#F5E27A"
         android:fillType="evenOdd"
         android:pathData="M60,27 A17,17 0 0 1 77,44 C77,56 65,72 60,82 C55,72 43,56 43,44 A17,17 0 0 1 60,27 Z M53.5,44 A6.5,6.5 0 1 0 66.5,44 A6.5,6.5 0 1 0 53.5,44 Z" />
 </vector>

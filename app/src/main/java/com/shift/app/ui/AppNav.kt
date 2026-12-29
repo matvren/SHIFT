@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -53,6 +54,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -87,39 +89,58 @@ private val TABS = listOf(
 
 @Composable
 fun ShiftBottomBar(current: String?, strings: UiStrings, onNavigate: (String) -> Unit) {
-    NavigationBar(
-        containerColor = MaterialTheme.colorScheme.surface,
-        tonalElevation = 0.dp
+    // Floating pill bar, like the Mochy Music navbar.
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
     ) {
-        TABS.forEach { tab ->
-            val selected = current == tab.route
-            NavigationBarItem(
-                selected = selected,
-                onClick = { onNavigate(tab.route) },
-                icon = {
-                    Icon(
-                        tab.icon,
-                        contentDescription = tab.labelOf(strings),
-                        modifier = Modifier.size(22.dp)
-                    )
-                },
-                label = {
-                    Text(
-                        tab.labelOf(strings),
-                        style = androidx.compose.ui.text.TextStyle(
-                            fontSize = 11.sp,
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TABS.forEach { tab ->
+                    val selected = current == tab.route
+                    Column(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(
+                                if (selected) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.09f)
+                                else Color.Transparent
+                            )
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null
+                            ) { onNavigate(tab.route) }
+                            .padding(horizontal = 13.dp, vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Icon(
+                            tab.icon,
+                            contentDescription = tab.labelOf(strings),
+                            modifier = Modifier.size(20.dp),
+                            tint = if (selected) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                    )
-                },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.primary,
-                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                    indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            )
+                        Spacer(Modifier.height(3.dp))
+                        Text(
+                            tab.labelOf(strings),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (selected) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -233,12 +254,16 @@ fun ShiftRoot(vm: ShiftViewModel = viewModel()) {
                         }
                     }
                 ) { inner ->
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .padding(inner)
+                            .dotGrid(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.07f))
+                    ) {
                     NavHost(
                         navController = nav,
                         startDestination = if (persisted.onboarded) "home" else "onboarding",
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(inner)
+                        modifier = Modifier.fillMaxSize()
                     ) {
                         composable("onboarding") {
                             OnboardingScreen(vm, firstLaunch = true) {
@@ -328,6 +353,7 @@ fun ShiftRoot(vm: ShiftViewModel = viewModel()) {
                         composable("setup") {
                             OnboardingScreen(vm, firstLaunch = false) { nav.popBackStack() }
                         }
+                    }
                     }
                 }
             }

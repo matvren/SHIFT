@@ -63,8 +63,8 @@ class MapController {
 /** Full vector street map with labels, roads and points of interest (shops, cafes, etc.).
  *  OpenFreeMap is free and needs no API key. */
 private fun styleUrl(style: String): String =
-    if (style == "LIGHT") "https://tiles.openfreemap.org/styles/bright"
-    else "https://tiles.openfreemap.org/styles/dark"
+    if (style == "LIGHT") "asset://map_light.json"
+    else "asset://map_dark.json"
 
 /**
  * Interactive MapLibre map with:
@@ -183,10 +183,10 @@ fun ShiftMapView(
                 val lls = pts.map { LatLng(it.lat, it.lon) }
                 runCatching {
                     routeCasing = map.addPolyline(
-                        PolylineOptions().addAll(lls).color(0xE6FFFFFF.toInt()).width(9f)
+                        PolylineOptions().addAll(lls).color(0xE60A0A0B.toInt()).width(10f)
                     )
                     routeLine = map.addPolyline(
-                        PolylineOptions().addAll(lls).color(0xFF3B7DF0.toInt()).width(5f)
+                        PolylineOptions().addAll(lls).color(0xFFF5E27A.toInt()).width(5f)
                     )
                 }
             }
@@ -232,22 +232,22 @@ fun ShiftMapView(
                             .offset { IntOffset(pos.x.roundToInt() - outer / 2, pos.y.roundToInt() - outer / 2) }
                             .size(36.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF3B7DF0).copy(alpha = 0.22f)),
+                            .background(Color(0xFFF5E27A).copy(alpha = 0.20f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Box(
                             Modifier
                                 .size(18.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFF3B7DF0).copy(alpha = 0.55f)),
+                                .background(Color(0xFFF5E27A).copy(alpha = 0.55f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Box(
                                 Modifier
                                     .size(10.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFF3B7DF0))
-                                    .border(2.dp, Color.White, CircleShape)
+                                    .background(Color(0xFFF5E27A))
+                                    .border(2.dp, Color(0xFF0A0A0B), CircleShape)
                             )
                         }
                     }

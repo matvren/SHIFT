@@ -58,7 +58,8 @@ Notes:
 
 No API keys are needed. All services are public and free.
 
-- Map tiles: OpenFreeMap vector tiles (Dark and Bright styles), based on OpenMapTiles and OpenStreetMap data. Includes roads, labels and points of interest such as shops and cafes. Map data (c) OpenStreetMap contributors.
+- Map tiles: OpenFreeMap vector tiles, based on OpenMapTiles and OpenStreetMap data. The app bundles its own Dark and Bright styles (built by tools/build_map_style.py). Both show roads, labels and points of interest such as shops, cafes, banks and pharmacies from zoom 13-16. Map data (c) OpenStreetMap contributors.
+- Display font: Doto (SIL Open Font License, see tools/OFL-Doto.txt).
 - Place search: Photon by Komoot (OpenStreetMap data).
 - Reverse geocoding: Nominatim (OpenStreetMap contributors, ODbL).
 - Routing: OSRM demo servers at routing.openstreetmap.de (foot, car) with router.project-osrm.org as fallback. Map data (c) OpenStreetMap contributors, ODbL.

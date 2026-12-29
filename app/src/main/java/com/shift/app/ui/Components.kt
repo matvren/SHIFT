@@ -35,6 +35,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -45,8 +47,24 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shift.app.location.MockStatus
+import com.shift.app.ui.theme.DotFont
 import com.shift.app.ui.theme.ShiftAmber
 import com.shift.app.ui.theme.ShiftError
+
+/** Subtle dotted paper background, like the mochy.fun site. */
+fun Modifier.dotGrid(color: Color, spacing: Dp = 22.dp, radius: Dp = 1.1.dp): Modifier = drawBehind {
+    val step = spacing.toPx()
+    val r = radius.toPx()
+    var y = step / 2f
+    while (y < size.height) {
+        var x = step / 2f
+        while (x < size.width) {
+            drawCircle(color, r, Offset(x, y))
+            x += step
+        }
+        y += step
+    }
+}
 
 @Composable
 fun LabelText(text: String, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
@@ -66,7 +84,7 @@ fun ShiftCard(
     contentPadding: Dp = 18.dp,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(20.dp)
     val base = modifier
         .clip(shape)
         .background(containerColor)
@@ -92,8 +110,8 @@ fun PrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled && !loading,
-        modifier = modifier.height(50.dp),
-        shape = RoundedCornerShape(12.dp),
+        modifier = modifier.height(52.dp),
+        shape = CircleShape,
         colors = ButtonDefaults.buttonColors(
             containerColor = bg,
             contentColor = fg,
@@ -121,8 +139,8 @@ fun SecondaryButton(
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.height(50.dp),
-        shape = RoundedCornerShape(12.dp),
+        modifier = modifier.height(52.dp),
+        shape = CircleShape,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = MaterialTheme.colorScheme.onSurface,
@@ -179,24 +197,24 @@ fun StatusPill(status: MockStatus, modifier: Modifier = Modifier) {
     }
     Surface(
         modifier = modifier,
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f),
+        shape = RoundedCornerShape(8.dp),
+        color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 Modifier
-                    .size(7.dp)
+                    .size(6.dp)
                     .clip(CircleShape)
                     .background(dot)
             )
             Spacer(Modifier.width(7.dp))
             Text(
                 label,
-                style = TextStyle(fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.2.sp),
+                style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
         }
@@ -243,13 +261,13 @@ fun ShiftField(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Row(
             modifier = Modifier
-                .height(50.dp)
+                .height(52.dp)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -380,14 +398,14 @@ fun Monogram(text: String, modifier: Modifier = Modifier, size: Dp = 46.dp) {
     Box(
         modifier = modifier
             .size(size)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp)),
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text.take(2).uppercase(),
-            style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp),
+            style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary
         )
     }
@@ -399,11 +417,19 @@ fun Wordmark(modifier: Modifier = Modifier) {
         Text(
             "SHIFT",
             style = TextStyle(
-                fontSize = 20.sp,
+                fontFamily = DotFont,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 2.sp
+                fontSize = 26.sp,
+                letterSpacing = 3.sp
             ),
             color = MaterialTheme.colorScheme.onBackground
+        )
+        Spacer(Modifier.width(5.dp))
+        Box(
+            Modifier
+                .size(7.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primary)
         )
     }
 }
